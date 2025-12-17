@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Media Pembelajaran Matematika Berbasis ICT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #d4edda;
+            --secondary-color: #155724;
+            --accent-color: #28a745;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f1f9f1;
+            color: #333;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            width: 280px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .logo-container {
+            text-align: center;
+            padding: 0 20px 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .developer {
+            font-size: 12px;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        .menu {
+            padding: 25px 0;
+        }
+
+        .menu-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .menu-item i {
+            margin-right: 15px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-item span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .menu-subtitle {
+            padding: 10px 25px;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            max-width: calc(100% - 280px);
+        }
+
+        .header {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border-left: 6px solid var(--accent-color);
+        }
+
+        .header h1 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .week-card {
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .week-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .week-number {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .week-duration {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        .week-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            line-height: 1.4;
+        }
+
+        .week-content h4 {
+            margin: 15px 0 8px;
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+
+        .week-content p, .week-content ul {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .week-content ul {
+            padding-left: 20px;
+        }
+
+        .week-content li {
+            margin-bottom: 5px;
+        }
+
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .integration-section {
+            background-color: #fff3cd;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 5px solid #ffc107;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .main-content {
+                margin-left: 250px;
+                max-width: calc(100% - 250px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                margin-bottom: 20px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+            }
+            
+            body {
+                flex-direction: column;
+            }
+            
+            .week-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Menu -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">Modul ICT Matematika</div>
+            <div class="subtitle">Media Pembelajaran Matematika Berbasis ICT</div>
+            <div class="developer">Dikembangkan oleh: <br><strong>Dinar Riaddin, M.Pd</strong></div>
+            <div class="ai-badge">Dengan bantuan AI Generated</div>
+        </div>
+        
+        <div class="menu">
+            <div class="menu-item active" data-target="home">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            
+            <div class="menu-subtitle">Pertemuan Perkuliahan</div>
+            
+            <div class="menu-item" data-target="week10-11">
+                <i class="fas fa-laptop-code"></i>
+                <span>Pertemuan 10-11: Pengembangan Produk Media</span>
+            </div>
+            
+            <div class="menu-item" data-target="week12">
+                <i class="fas fa-book"></i>
+                <span>Pertemuan 12: Integrasi Media ke RPP</span>
+            </div>
+            
+            <div class="menu-item" data-target="integration">
+                <i class="fas fa-link"></i>
+                <span>Integrasi Produk Media ke RPP</span>
+            </div>
+            
+            <div class="menu-item" data-target="resources">
+                <i class="fas fa-tools"></i>
+                <span>Sumber dan Alat</span>
+            </div>
+            
+            <div class="menu-item" data-target="guidance">
+                <i class="fas fa-hands-helping"></i>
+                <span>Bimbingan</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Modul Panduan Praktikum Media Pembelajaran Matematika Berbasis ICT</h1>
+            <p>Modul ini dirancang untuk membantu mahasiswa dalam mengembangkan produk media pembelajaran matematika berbasis ICT dan mengintegrasikannya ke dalam Rencana Pelaksanaan Pembelajaran (RPP). Setiap pertemuan dilengkapi dengan panduan, kriteria penilaian, dan metode pembelajaran yang digunakan.</p>
+        </div>
+
+        <!-- Home Section -->
+        <div class="content-section active" id="home">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Tentang Modul</h2>
+            <p>Modul ini merupakan panduan praktikum mata kuliah <strong>Media Pembelajaran Matematika Berbasis ICT</strong> yang dirancang untuk membantu mahasiswa dalam:</p>
+            
+            <div class="week-grid">
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Tujuan 1</div>
+                    </div>
+                    <div class="week-title">Mengembangkan Produk Media Pembelajaran</div>
+                    <div class="week-content">
+                        <p>Mengembangkan produk media pembelajaran matematika sesuai dengan rancangan yang telah dibuat, mengikuti timeline dan storyboard.</p>
+                    </div>
+                </div>
+                
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Tujuan 2</div>
+                    </div>
+                    <div class="week-title">Mengintegrasikan Media ke RPP</div>
+                    <div class="week-content">
+                        <p>Mengintegrasikan media yang dikembangkan ke dalam Rencana Pelaksanaan Pembelajaran (RPP) dengan memanfaatkan fitur-fitur media yang tersedia.</p>
+                    </div>
+                </div>
+                
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Tujuan 3</div>
+                    </div>
+                    <div class="week-title">Mencapai CPMK</div>
+                    <div class="week-content">
+                        <p>Mencapai Capaian Pembelajaran Mata Kuliah (CPMK) yang telah ditetapkan, khususnya CPMK-3 dan CPMK-4.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-lightbulb"></i> Petunjuk Penggunaan Modul</h4>
+                <p>1. Gunakan menu di sebelah kiri untuk navigasi antar bagian modul</p>
+                <p>2. Setiap pertemuan memiliki penjelasan detail tentang tujuan, penilaian, dan metode pembelajaran</p>
+                <p>3. Untuk integrasi produk media ke RPP, ikuti panduan di bagian khusus</p>
+                <p>4. Manfaatkan sumber dan alat yang disediakan untuk memperkaya produk media Anda</p>
+            </div>
+            
+            <button class="btn" id="startBtn">Mulai Praktikum <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Week 10-11 Section -->
+        <div class="content-section" id="week10-11">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Pertemuan 10-11: Mengembangkan Produk Media Pembelajaran</h2>
+            
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-number">Pertemuan 10-11</div>
+                    <div class="week-duration">2x150 menit</div>
+                </div>
+                <div class="week-title">Mengembangkan produk media pembelajaran matematika sesuai rancangan (CPMK-3)</div>
+                
+                <div class="week-content">
+                    <h4><i class="fas fa-bullseye"></i> Indikator Penilaian</h4>
+                    <p>Progres pengembangan produk sesuai dengan timeline dan storyboard yang telah dibuat.</p>
+                    
+                    <h4><i class="fas fa-clipboard-check"></i> Kriteria Penilaian</h4>
+                    <ul>
+                        <li>Progres & fungsionalitas produk</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-tasks"></i> Teknik Penilaian</h4>
+                    <ul>
+                        <li>Observasi</li>
+                        <li>Konsultasi</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-clipboard-list"></i> Instrumen Penilaian</h4>
+                    <ul>
+                        <li>Lembar Kontrol Progres Proyek</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-chalkboard-teacher"></i> Bentuk Pembelajaran</h4>
+                    <ul>
+                        <li>Praktikum</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-graduation-cap"></i> Metode Pembelajaran</h4>
+                    <ul>
+                        <li>Project-Based Learning</li>
+                        <li>Bimbingan Intensif</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-project-diagram"></i> Penugasan</h4>
+                    <ul>
+                        <li>Pengerjaan Proyek Akhir</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-map-marker-alt"></i> Lokasi</h4>
+                    <p>Lab Pengembangan 1 & 2: Bimbingan Teknis sesuai software pilihan.</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-tips"></i> Tips Pengembangan Produk Media</h4>
+                <p>1. Pastikan produk mengikuti timeline dan storyboard yang telah disusun</p>
+                <p>2. Fokus pada fungsionalitas produk terlebih dahulu sebelum mempercantik tampilan</p>
+                <p>3. Manfaatkan bimbingan intensif untuk mengatasi kendala teknis</p>
+                <p>4. Lakukan pengujian setiap fitur yang dikembangkan</p>
+                <p>5. Dokumentasikan setiap progres pengembangan untuk penilaian</p>
+            </div>
+        </div>
+
+        <!-- Week 12 Section -->
+        <div class="content-section" id="week12">
+            <h2 class="section-title"><i class="fas fa-book"></i> Pertemuan 12: Mengintegrasikan Media ke RPP</h2>
+            
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-number">Pertemuan 12</div>
+                    <div class="week-duration">150 menit</div>
+                </div>
+                <div class="week-title">Mengintegrasikan media yang dikembangkan ke dalam sebuah RPP (CPMK-4)</div>
+                
+                <div class="week-content">
+                    <h4><i class="fas fa-bullseye"></i> Indikator Penilaian</h4>
+                    <p>Kesesuaian antara sintaks pembelajaran dalam RPP dengan pemanfaatan fitur-fitur media yang dikembangkan.</p>
+                    
+                    <h4><i class="fas fa-clipboard-check"></i> Kriteria Penilaian</h4>
+                    <ul>
+                        <li>Koherensi & sistematika RPP</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-tasks"></i> Teknik Penilaian</h4>
+                    <ul>
+                        <li>Penilaian Dokumen</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-clipboard-list"></i> Instrumen Penilaian</h4>
+                    <ul>
+                        <li>Rubrik Penilaian RPP</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-chalkboard-teacher"></i> Bentuk Pembelajaran</h4>
+                    <ul>
+                        <li>Tatap Muka (TM)</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-graduation-cap"></i> Metode Pembelajaran</h4>
+                    <ul>
+                        <li>Workshop penyusunan RPP berbasis ICT</li>
+                        <li>Kerja Mandiri</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-project-diagram"></i> Penugasan</h4>
+                    <ul>
+                        <li>Menyusun draft RPP</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-map-marker-alt"></i> Topik</h4>
+                    <p>Integrasi Media dalam RPP</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-tips"></i> Tips Integrasi Media ke RPP</h4>
+                <p>1. Identifikasi fitur-fitur media yang dapat dimanfaatkan dalam setiap tahap pembelajaran</p>
+                <p>2. Pastikan media digunakan secara optimal dalam sintaks pembelajaran</p>
+                <p>3. Sesuaikan waktu penggunaan media dengan alokasi waktu dalam RPP</p>
+                <p>4. Integrasikan media dengan strategi pembelajaran yang dipilih</p>
+                <p>5. Perhatikan kesesuaian media dengan tujuan pembelajaran yang ingin dicapai</p>
+            </div>
+        </div>
+
+        <!-- Integration Section -->
+        <div class="content-section" id="integration">
+            <h2 class="section-title"><i class="fas fa-link"></i> Panduan Integrasi Produk Media ke RPP</h2>
+            
+            <div class="integration-section">
+                <h3><i class="fas fa-cogs"></i> Langkah-langkah Integrasi Media ke RPP</h3>
+                
+                <div class="week-content" style="margin-top: 20px;">
+                    <h4>Langkah 1: Analisis Fitur Media</h4>
+                    <p>Identifikasi semua fitur yang tersedia dalam produk media yang telah dikembangkan. Klasifikasikan fitur-fitur tersebut berdasarkan:</p>
+                    <ul>
+                        <li>Fungsi pembelajaran (penyampaian materi, latihan, evaluasi)</li>
+                        <li>Tingkat interaktivitas</li>
+                        <li>Kesesuaian dengan kompetensi dasar</li>
+                    </ul>
+                    
+                    <h4>Langkah 2: Pemetaan dengan Sintaks Pembelajaran</h4>
+                    <p>Petakan fitur-fitur media ke dalam sintaks pembelajaran yang umum digunakan (pendahuluan, inti, penutup):</p>
+                    <ul>
+                        <li><strong>Pendahuluan:</strong> Media untuk apersepsi, motivasi, atau penyampaian tujuan</li>
+                        <li><strong>Kegiatan Inti:</strong> Media untuk eksplorasi, elaborasi, dan konfirmasi</li>
+                        <li><strong>Penutup:</strong> Media untuk refleksi, evaluasi, atau tindak lanjut</li>
+                    </ul>
+                    
+                    <h4>Langkah 3: Penyusunan RPP Terintegrasi</h4>
+                    <p>Susun RPP dengan mencantumkan secara eksplisit pemanfaatan media dalam setiap tahap pembelajaran:</p>
+                    <ul>
+                        <li>Tentukan waktu penggunaan media pada setiap tahap</li>
+                        <li>Jelaskan aktivitas siswa dan guru saat menggunakan media</li>
+                        <li>Sertakan alternatif jika terjadi kendala teknis</li>
+                    </ul>
+                    
+                    <h4>Langkah 4: Evaluasi dan Revisi</h4>
+                    <p>Evaluasi kesesuaian integrasi media dalam RPP dengan menggunakan rubrik penilaian:</p>
+                    <ul>
+                        <li>Koherensi antara media dan tujuan pembelajaran</li>
+                        <li>Sistematika penyajian</li>
+                        <li>Efektivitas penggunaan waktu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="week-card" style="margin-top: 30px;">
+                <div class="week-header">
+                    <div class="week-number">Contoh Integrasi</div>
+                </div>
+                <div class="week-title">Contoh Integrasi Media Interaktif dalam RPP Matematika</div>
+                
+                <div class="week-content">
+                    <h4>Tujuan Pembelajaran</h4>
+                    <p>Setelah mengikuti pembelajaran, siswa dapat menyelesaikan masalah yang berkaitan dengan luas bangun datar dengan menggunakan media interaktif.</p>
+                    
+                    <h4>Kegiatan Inti (Elaborasi)</h4>
+                    <p><strong>Media:</strong> Simulasi luas persegi panjang dengan drag-and-drop</p>
+                    <p><strong>Aktivitas:</strong> Siswa mengubah panjang dan lebar persegi panjang menggunakan slider, kemudian mengamati perubahan luas yang terjadi.</p>
+                    <p><strong>Alokasi Waktu:</strong> 15 menit</p>
+                    
+                    <h4>Penilaian</h4>
+                    <p><strong>Media:</strong> Kuis interaktif dengan umpan balik otomatis</p>
+                    <p><strong>Aktivitas:</strong> Siswa mengerjakan 5 soal latihan melalui media, sistem memberikan skor dan pembahasan.</p>
+                </div>
+            </div>
+            
+            <button class="btn btn-outline"><i class="fas fa-download"></i> Download Template RPP Terintegrasi ICT</button>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="content-section" id="resources">
+            <h2 class="section-title"><i class="fas fa-tools"></i> Sumber dan Alat Pengembangan</h2>
+            
+            <div class="week-grid">
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Software</div>
+                    </div>
+                    <div class="week-title">Perangkat Lunak Pengembangan Media</div>
+                    <div class="week-content">
+                        <ul>
+                            <li><strong>PowerPoint:</strong> Presentasi interaktif</li>
+                            <li><strong>GeoGebra:</strong> Matematika dinamis</li>
+                            <li><strong>Canva:</strong> Desain grafis</li>
+                            <li><strong>Adobe Animate:</strong> Animasi interaktif</li>
+                            <li><strong>Scratch:</strong> Pemrograman visual</li>
+                            <li><strong>Articulate Storyline:</strong> Authoring tool</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Referensi</div>
+                    </div>
+                    <div class="week-title">Referensi Pengembangan Media</div>
+                    <div class="week-content">
+                        <ul>
+                            <li><strong>Buku:</strong> Media Pembelajaran Matematika (Arifin, 2020)</li>
+                            <li><strong>Jurnal:</strong> Jurnal Pendidikan Matematika</li>
+                            <li><strong>Website:</strong> NCTM Illuminations</li>
+                            <li><strong>Website:</strong> GeoGebra Materials</li>
+                            <li><strong>Video:</strong> Tutorial YouTube channel pendidikan</li>
+                            <li><strong>Contoh:</strong> Produk media dari tahun sebelumnya</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">Penilaian</div>
+                    </div>
+                    <div class="week-title">Instrumen Penilaian</div>
+                    <div class="week-content">
+                        <ul>
+                            <li>Lembar Kontrol Progres Proyek</li>
+                            <li>Rubrik Penilaian Produk Media</li>
+                            <li>Rubrik Penilaian RPP</li>
+                            <li>Checklist Fungsionalitas Media</li>
+                            <li>Form Observasi Penggunaan Media</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-database"></i> Reposori Contoh Produk Media</h4>
+                <p>Akses repositori contoh produk media pembelajaran matematika dari mahasiswa angkatan sebelumnya untuk inspirasi dan referensi pengembangan:</p>
+                <button class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Akses Repositori Contoh</button>
+            </div>
+        </div>
+
+        <!-- Guidance Section -->
+        <div class="content-section" id="guidance">
+            <h2 class="section-title"><i class="fas fa-hands-helping"></i> Bimbingan dan Konsultasi</h2>
+            
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-number">Jadwal</div>
+                </div>
+                <div class="week-title">Jadwal Bimbingan Intensif</div>
+                
+                <div class="week-content">
+                    <h4>Bimbingan Teknis Pengembangan Media</h4>
+                    <p><strong>Hari:</strong> Senin & Rabu</p>
+                    <p><strong>Waktu:</strong> 13.00 - 15.00 WIB</p>
+                    <p><strong>Tempat:</strong> Lab Pengembangan 1 & 2</p>
+                    <p><strong>Fasilitator:</strong> Asisten Laboratorium ICT</p>
+                    
+                    <h4>Konsultasi Integrasi RPP</h4>
+                    <p><strong>Hari:</strong> Selasa & Kamis</p>
+                    <p><strong>Waktu:</strong> 10.00 - 12.00 WIB</p>
+                    <p><strong>Tempat:</strong> Ruang Dosen Media Pembelajaran</p>
+                    <p><strong>Fasilitator:</strong> Dinar Riaddin, M.Pd</p>
+                </div>
+            </div>
+            
+            <div class="week-card" style="margin-top: 30px;">
+                <div class="week-header">
+                    <div class="week-number">Kontak</div>
+                </div>
+                <div class="week-title">Kontak dan Konsultasi Online</div>
+                
+                <div class="week-content">
+                    <h4>Kontak Dosen Pengampu</h4>
+                    <p><strong>Dinar Riaddin, M.Pd</strong></p>
+                    <p><i class="fas fa-envelope"></i> dinar.riaddin@example.ac.id</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678 (ext. 123)</p>
+                    
+                    <h4>Konsultasi Online</h4>
+                    <p><i class="fas fa-video"></i> Zoom Meeting: Setiap Jumat, 09.00-10.00 WIB</p>
+                    <p><i class="fas fa-comments"></i> Forum Diskusi: LMS Mata Kuliah</p>
+                    <p><i class="fas fa-question-circle"></i> Q&A Session: Setiap 2 minggu sekali</p>
+                </div>
+            </div>
+            
+            <button class="btn"><i class="fas fa-calendar-check"></i> Jadwalkan Konsultasi</button>
+        </div>
+
+        <div class="footer">
+            <p>Modul Panduan Praktikum Media Pembelajaran Matematika Berbasis ICT</p>
+            <p>Dikembangkan oleh: <strong>Dinar Riaddin, M.Pd</strong> dengan bantuan AI Generated</p>
+            <p>&copy; 2023 - Universitas Pendidikan Indonesia</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between sections
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all menu items and sections
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked menu item
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Start button functionality
+        document.getElementById('startBtn').addEventListener('click', function() {
+            document.querySelector('.menu-item[data-target="week10-11"]').click();
+        });
+        
+        // Auto-select week 10-11 on page load if coming from start button
+        // Default is home section
+        
+        // Add some interactivity to week cards
+        document.querySelectorAll('.week-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(0)';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
